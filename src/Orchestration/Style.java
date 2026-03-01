@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.Font;
 
 // Style centralizes shared UI layout, colors, and font sizing.
-// Renderers and overlays read these values to keep visuals consistent.
 public final class Style
 {
     public final int instructX = 20;
@@ -22,11 +21,13 @@ public final class Style
     public final int fontSizeBody = 12;
     public final int fontSizeHeader = 16;
     public final int fontSizeTitle = 30;
+    // AnticsAStar keeps concrete Font instances for pathfinding HUD/UI rendering.
     public final Font bodyFont = new Font(fontName, Font.PLAIN, fontSizeBody);
     public final Font bodyBoldFont = new Font(fontName, Font.BOLD, fontSizeBody);
     public final Font headerFont = new Font(fontName, Font.BOLD, fontSizeHeader);
     public final Font titleFont = new Font(fontName, Font.BOLD, fontSizeTitle);
     public final Color hudTextColor = Color.WHITE;
+    // AnticsAStar-specific HUD panel colors retained for compatibility.
     public final Color hudPanelColor = Color.BLACK;
     public final Color hudSummaryColor = Color.BLACK;
     public final Color overlayFillColor = new Color(255, 255, 255, 178);
@@ -35,11 +36,15 @@ public final class Style
     public final Color loseTextColor = Color.WHITE;
     public final Color fadeLoseBaseColor = Color.BLACK;
     public final Color fadeWinBaseColor = Color.WHITE;
-    public final Color panelBackgroundColor = new Color(20, 20, 24);
-    public final Color arenaBackupColor = Color.BLACK;
+    public final Color panelBackgroundColor = Color.BLACK;
+    public final Color arenaFallbackColor = Color.BLACK;
     public final Color arenaBorderColor = Color.RED;
-    public final Color powerupBackupColor = Color.YELLOW;
-    public final Color collectableBackupColor = Color.CYAN;
+    public final Color powerupFallbackColor = Color.YELLOW;
+    public final Color collectableFallbackColor = Color.CYAN;
+    // Backward-compatible aliases used by existing AnticsAStar renderers.
+    public final Color arenaBackupColor = arenaFallbackColor;
+    public final Color powerupBackupColor = powerupFallbackColor;
+    public final Color collectableBackupColor = collectableFallbackColor;
     public final Color playerImmuneColor = Color.YELLOW;
     public final Color playerNormalColor = Color.LIGHT_GRAY;
     public final Color gridOpenColor = new Color(60, 62, 70);
@@ -60,6 +65,7 @@ public final class Style
     public final double shieldPulseHz = 0.8;
     public final double shieldAlphaMin = 0.10;
     public final double shieldAlphaRange = 0.75;
+    // AnticsAStar placeholder palette helpers retained for AssetAssistant integration.
     public final int placeholderBaseR = 120;
     public final int placeholderStepR = 25;
     public final int placeholderModR = 135;
@@ -70,7 +76,6 @@ public final class Style
     public final int placeholderStepB = 45;
     public final int placeholderModB = 175;
 
-    // Construct the style.
     public Style()
     {
     }

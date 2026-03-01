@@ -2,11 +2,9 @@ package Orchestration;
 
 import javax.sound.sampled.Clip;
 
-// AudioAssistant provides lightweight helpers for SFX playback.
-// It keeps AudioManager calls consistent across game systems.
+// AudioAssistant provides SFX playback.
 public final class AudioAssistant
 {
-    // Construct the audio assistant.
     private AudioAssistant()
     {
     }
@@ -14,20 +12,19 @@ public final class AudioAssistant
     // Play a one-shot SFX clip if available and not already running.
     public static void playSfx(Clip clip)
     {
-        // Check to see if clip == null.
+        // Check if clip is valid exit on null.
         if (clip == null)
         {
-            // Outcome: handle when clip == null is true.
             return;
         }
         try
         {
-            // Check to see if clip.isRunning().
+            // Check clips not running.
             if (clip.isRunning())
             {
-                // Outcome: handle when clip.isRunning() is true.
                 return;
             }
+            // Ensure the clip plays from the start and play.
             clip.setFramePosition(0);
             clip.start();
         }

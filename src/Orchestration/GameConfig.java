@@ -10,8 +10,8 @@ public final class GameConfig
     }
 
     // Arena & World
-    public static final int WORLD_WIDTH = 800; // Pixel width of game area - used by World/WorldPanel bounds.
-    public static final int WORLD_HEIGHT = 800; // Pixel height of game area - used by World/WorldPanel bounds.
+    public static final int WORLD_WIDTH = 800; // Pixel width of game area - used by World/WorldLoopPanel bounds.
+    public static final int WORLD_HEIGHT = 800; // Pixel height of game area - used by World/WorldLoopPanel bounds.
 
     // Agent Settings
     public static final double AGENT_RADIUS = 7.0; // Collision/render radius for projectiles and shields.

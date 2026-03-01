@@ -37,19 +37,15 @@ public class HudRenderer
     // Draw the search status HUD box.
     public void drawHud(Graphics2D graphics, Style style, String[] lines, int gridPixelWidth, Dimension viewport)
     {
-// Check to see if required render inputs are missing.
         if (graphics == null || style == null || lines == null || viewport == null)
             {
-            // Outcome: handle when graphics == null || style == null || lines == null || viewport == null is true.
                 return;
             }
         int extraWidth = Math.max(0, viewport.width - gridPixelWidth);
         int padding = style.line;
         int panelWidth = Math.max(0, extraWidth - padding * 2);
-        // Check to see if panelWidth == 0.
         if (panelWidth == 0)
             {
-            // Outcome: handle when panelWidth == 0 is true.
                 return;
             }
         graphics.setColor(style.hudPanelColor);
@@ -63,10 +59,8 @@ public class HudRenderer
         int lineY = y;
         for (String line : lines)
             {
-// Check to see if the line has content.
                 if (line != null)
                     {
-                    // Outcome: handle when line != null is true.
                         graphics.drawString(line, x, lineY);
                     }
                 lineY += style.line;
@@ -76,19 +70,15 @@ public class HudRenderer
     // Draw the terrain and overlay legend.
     public void drawLegend(Graphics2D graphics, Style style, int gridPixelWidth, Dimension viewport)
     {
-// Check to see if required render inputs are missing.
         if (graphics == null || style == null || viewport == null)
             {
-            // Outcome: handle when graphics == null || style == null || viewport == null is true.
                 return;
             }
         int extraWidth = Math.max(0, viewport.width - gridPixelWidth);
         int padding = style.line;
         int panelWidth = Math.max(0, extraWidth - padding * 2);
-        // Check to see if panelWidth == 0.
         if (panelWidth == 0)
             {
-            // Outcome: handle when panelWidth == 0 is true.
                 return;
             }
         int x = gridPixelWidth + padding;
@@ -132,12 +122,11 @@ public class HudRenderer
         Dimension viewport,
         SearchStatus status,
         double cost,
-        double elapsedMs)
+        double elapsedMs,
+        String resetText)
     {
-// Check to see if required render inputs are missing.
         if (graphics == null || style == null || viewport == null || status == null)
             {
-            // Outcome: handle when graphics == null || style == null || viewport == null || status == null is true.
                 return;
             }
         // Compute the summary text for cost, time, and reset instructions.
@@ -145,7 +134,7 @@ public class HudRenderer
             ? "Total Cost: " + (Double.isInfinite(cost) ? "INF" : String.format("%.0f", cost))
             : "No path found.";
         String timeText = "Time: " + String.format("%.0f ms", elapsedMs);
-        String resetText = "Press R to reset.";
+        String resetLine = resetText != null ? resetText : "Press R to reset.";
 
         graphics.setFont(style.headerFont);
         FontMetrics titleMetrics = graphics.getFontMetrics(style.headerFont);
@@ -156,7 +145,7 @@ public class HudRenderer
         // Compute measured text widths for box sizing and alignment.
         int titleWidth = titleMetrics.stringWidth(costText);
         int timeWidth = bodyMetrics.stringWidth(timeText);
-        int resetWidth = bodyMetrics.stringWidth(resetText);
+        int resetWidth = bodyMetrics.stringWidth(resetLine);
 
         graphics.setColor(style.hudSummaryColor);
         // Compute the box dimensions from the widest line.
@@ -171,6 +160,7 @@ public class HudRenderer
         graphics.drawString(costText, centerX - titleWidth / 2, line1Y);
         graphics.setFont(style.bodyFont);
         graphics.drawString(timeText, centerX - timeWidth / 2, line2Y);
-        graphics.drawString(resetText, centerX - resetWidth / 2, line3Y);
+        graphics.drawString(resetLine, centerX - resetWidth / 2, line3Y);
     }
 }
+

@@ -4,8 +4,8 @@ import javax.swing.JFrame;
 
 import Orchestration.AudioManager;
 import Orchestration.WorldAdmin;
-import Orchestration.WorldPanel;
 
+import PathApp.PathfindingConfigScreen;
 import PathApp.PathfindingWorld;
 
 
@@ -17,18 +17,15 @@ import PathApp.PathfindingWorld;
 public class Main {
 
     // Application entry point.
-
     public static void main(String[] args)
-
     {
-
         JFrame frame = new JFrame(getWindowTitle());
 
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Exit cleanly when the window closes.
 
         frame.setResizable(false); // Lock the window size to the designed viewport.
 
-        frame.add(createPanel()); // WorldPanel owns the update/render loop.
+        frame.add(createPanel()); // WorldLoopPanel owns the update/render loop.
 
         frame.pack(); // Size the window to fit the panel.
 
@@ -42,7 +39,7 @@ public class Main {
 
     // Create the pathfinding panel (default mode).
 
-    private static WorldPanel createPanel()
+    private static WorldLoopPanel createPanel()
 
     {
 
@@ -57,12 +54,13 @@ public class Main {
             "PATHFINDING",
             "Start",
             startLines,
+            new PathfindingConfigScreen(),
             config -> new PathfindingWorld(config, audio)
         );
 
         worldAdmin.setStartSprites(loadStartSprites());
 
-        return new WorldPanel(worldAdmin);
+        return new WorldLoopPanel(worldAdmin);
 
     }
 

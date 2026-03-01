@@ -8,7 +8,7 @@ import Entity.Agent;
 // Seek accelerates directly toward a target.
 // Intended for use by a chasing actor;
 // it will never reach its goal, but it continues to seek. 
-// In this algorithm rotation is never used; 
+// This behaviour computes linear steering only; rotation is not used.
 // the  orientation is simply set based on their movement
 
 public class Seek implements SteeringBehaviour 

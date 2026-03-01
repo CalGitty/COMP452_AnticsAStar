@@ -38,10 +38,8 @@ public final class RandomGridGenerator
     // Randomize terrain types for every non-reserved cell.
     public static void generateRandomTerrain(GridMap grid, GridPos start, GridPos goal)
     {
-// Check to see if the grid is missing.
        if (grid == null)
             {
-           // Outcome: handle when grid == null is true.
                 return;
             }
           
@@ -49,7 +47,6 @@ public final class RandomGridGenerator
                 {
                     for (int y = 0; y < grid.getHeight(); y++)
                         {
-                            // Check to see if this cell is reserved for start/goal.
                             if (isReservedCell(x, y, start, goal))
                                 {
                                 // (x, y, start, goal) is true sets the terrain to open. 
@@ -65,10 +62,8 @@ public final class RandomGridGenerator
     // Output: a GridPos array with two entries (start, goal).
     public static GridPos[] generateRandomStartGoal(GridMap grid)
     {
-// Check to see if the grid is missing.
         if (grid == null)
             {
-            // Outcome: handle when grid == null is true.
                 return new GridPos[] { new GridPos(0, 0), new GridPos(0, 0) };
            }
         int width = grid.getWidth();
@@ -79,10 +74,8 @@ public final class RandomGridGenerator
         int goalX = randomBetween(0, Math.max(0, width - 1));
         int goalY = randomBetween(0, Math.max(0, height - 1));
 
-// Check to see if the grid has more than one cell.
         if (width * height > 1)
             {
-            // Outcome: handle when width * height > 1 is true.
                 int guard = 0;
                 while (goalX == startX && goalY == startY && guard < 20)
                     {
@@ -90,10 +83,8 @@ public final class RandomGridGenerator
                         goalY = randomBetween(0, Math.max(0, height - 1));
                         guard++;
                    }
-// Check to see if the guard loop failed to separate start/goal.
                 if (goalX == startX && goalY == startY)
                     {
-                    // Outcome: handle when goalX == startX && goalY == startY is true.
                          goalX = (startX + 1) % width;
                     }
             }
@@ -110,16 +101,12 @@ public final class RandomGridGenerator
     private static boolean isReservedCell(int x, int y, GridPos start, GridPos goal)
  
     {
-// Check to see if the start position matches this cell.
         if (start != null && start.x == x && start.y == y)
             {
-            // Outcome: handle when start != null && start.x == x && start.y == y is true.
                 return true;
             }
-// Check to see if the goal position matches this cell.
         if (goal != null && goal.x == x && goal.y == y)
             {
-            // Outcome: handle when goal != null && goal.x == x && goal.y == y is true.
                 return true;
             }
         return false;
@@ -131,26 +118,20 @@ public final class RandomGridGenerator
     private static TerrainType pickTerrain()
     {
         double roll = RNG.nextDouble();
-// Check to see if the roll falls into obstacle probability.
         if (roll < PROB_OBSTACLE)
             {
-            // Outcome: handle when roll < PROB_OBSTACLE is true.
                 return TerrainType.OBSTACLE;
             }
 
         roll -= PROB_OBSTACLE;
-// Check to see if the roll falls into swamp probability.
         if (roll < PROB_SWAMP)
             {
-            // Outcome: handle when roll < PROB_SWAMP is true.
                 return TerrainType.SWAMPLAND;
             }
 
         roll -= PROB_SWAMP;
-// Check to see if the roll falls into grass probability.
         if (roll < PROB_GRASS)
             {
-            // Outcome: handle when roll < PROB_GRASS is true.
                 return TerrainType.GRASSLAND;
             }
         return TerrainType.OPEN;
@@ -160,14 +141,13 @@ public final class RandomGridGenerator
     // Output: a value between min and max, inclusive.
     private static int randomBetween(int min, int max)
     {
-// Check to see if the range is invalid or collapsed.
         if (max <= min)
             {
-            // Outcome: handle when max <= min is true.
                 return min;
             }
         return RNG.nextInt(max - min + 1) + min;
     }
 
 }
+
 

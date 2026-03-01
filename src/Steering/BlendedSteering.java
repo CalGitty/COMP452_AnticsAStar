@@ -38,7 +38,7 @@ public class BlendedSteering implements SteeringBehaviour
     public SteeringOutput getSteering(Agent agent)     {
         Vector2 sum = Vector2.zero();
 
-        // Iterate the list an sum the weights from each entry
+        // Iterate the list and sum weighted steering outputs from each entry.
         for (WeightedBehaviour entry : behaviours) 
         {
             SteeringOutput output = entry.behaviour.getSteering(agent);
@@ -51,7 +51,7 @@ public class BlendedSteering implements SteeringBehaviour
             }
         }
 
-        // return the final total of the weights as a new Steering Output.
+        // Return the final weighted steering output.
         return new SteeringOutput(sum);
     }
 }

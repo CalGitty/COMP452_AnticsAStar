@@ -33,10 +33,8 @@ public class GridMap
     // Check whether a position is inside the grid.
     public boolean inBounds(GridPos pos)
     {
-        // Check to see if pos == null.
         if (pos == null)
            {
-            // Outcome: handle when pos == null is true.
                 return false;
             }
         return inBounds(pos.x, pos.y);
@@ -45,10 +43,8 @@ public class GridMap
     // Get the cell at a grid location.
     public GridCell getCell(int x, int y)
     {
-        // Check to see if !inBounds(x, y).
         if (!inBounds(x, y))
             {
-            // Outcome: handle when !inBounds(x, y) is true.
                 return null;
             }
         return cells[x][y];
@@ -57,10 +53,8 @@ public class GridMap
     // Get the cell at a grid location.
     public GridCell getCell(GridPos pos)
     {
-        // Check to see if pos == null.
         if (pos == null)
             {
-            // Outcome: handle when pos == null is true.
                 return null;
             }
         return getCell(pos.x, pos.y);
@@ -70,10 +64,8 @@ public class GridMap
     public CellType getTerrain(int x, int y)
     {
         GridCell cell = getCell(x, y);
-        // Check to see if cell == null.
         if (cell == null)
             {
-            // Outcome: handle when cell == null is true.
                 return TerrainType.OBSTACLE;
             }
         return cell.getType();
@@ -82,10 +74,8 @@ public class GridMap
     // Get the terrain at a grid location.
     public CellType getTerrain(GridPos pos)
     {
-        // Check to see if pos == null.
         if (pos == null)
             {
-            // Outcome: handle when pos == null is true.
                 return TerrainType.OBSTACLE;
             }
         return getTerrain(pos.x, pos.y);
@@ -94,10 +84,8 @@ public class GridMap
     public void setTerrain(int x, int y, CellType type)
     {
         GridCell cell = getCell(x, y);
-        // Check to see if cell == null.
         if (cell == null)
             {
-            // Outcome: handle when cell == null is true.
                return;
 
             }
@@ -107,10 +95,8 @@ public class GridMap
     // Set the terrain at a grid location.
     public void setTerrain(GridPos pos, CellType type)
     {
-        // Check to see if pos == null.
         if (pos == null)
             {
-            // Outcome: handle when pos == null is true.
                 return;
             }
         setTerrain(pos.x, pos.y, type);
@@ -151,4 +137,5 @@ public class GridMap
         return height;
     }
 }
+
 

@@ -31,7 +31,7 @@ public class AStarSearch
     private boolean[][] closed;
     private double[][] gScore;
     private GridCell[][] cameFrom;
-    // Construct the a star search.
+    // Construct the A* search.
     public AStarSearch()
     {
         openSet = new PriorityQueue<>();
@@ -52,26 +52,20 @@ public class AStarSearch
         stepCount = 0;
         closedCount = 0;
         lastExpansionLines = new String[] { "Waiting to start..." };
-        // Check to see if grid == null || start == null || goal == null.
         if (grid == null || start == null || goal == null)
             {
-            // Outcome: handle when grid == null || start == null || goal == null is true.
              status = SearchStatus.NO_PATH;
                 return;
             }
         ensureArrays(grid);
         resetArrays();
-        // Check to see if !grid.inBounds(start.x, start.y) || !grid.inBounds(goal.x, goal.y).
         if (!grid.inBounds(start.x, start.y) || !grid.inBounds(goal.x, goal.y))
             {
-            // Outcome: handle when !grid.inBounds(start.x, start.y) || !grid.inBounds(goal.x, goal.y) is true.
                 status = SearchStatus.NO_PATH;
                 return;
             }
-        // Check to see if grid.isBlocked(start.x, start.y) || grid.isBlocked(goal.x, goal.y).
         if (grid.isBlocked(start.x, start.y) || grid.isBlocked(goal.x, goal.y))
             {
-            // Outcome: handle when grid.isBlocked(start.x, start.y) || grid.isBlocked(goal.x, goal.y) is true.
                 status = SearchStatus.NO_PATH;
                 return;
             }
@@ -90,35 +84,29 @@ public class AStarSearch
         stepCount = 0;
         closedCount = 0;
         lastExpansionLines = new String[] { "Waiting to start..." };
-        // Check to see if grid != null.
         if (grid != null)
             {
-            // Outcome: handle when grid != null is true.
                 ensureArrays(grid);
                 resetArrays();
             }
     }
     // Perform one A* expansion step.
-    public void step()
+    public StepResult step()
     {
-        // Check to see if status != SearchStatus.RUNNING.
         if (status != SearchStatus.RUNNING)
             {
-            // Outcome: handle when status != SearchStatus.RUNNING is true.
-                return;
+                return new StepResult(status, false, current);
             }
         NodeRecord record = pollNextRecord();
-        // Check to see if record == null.
         if (record == null)
             {
-            // Outcome: handle when record == null is true.
                 status = SearchStatus.NO_PATH;
                 lastExpansionLines = new String[]
                 {
                     "Step " + stepCount + ": open set empty",
                     "Status: NO PATH"
                 };
-                return;
+                return new StepResult(status, true, current);
             }
        current = record.pos;
         inOpen[current.x][current.y] = false;
@@ -126,10 +114,8 @@ public class AStarSearch
         closedCount++;
         stepCount++;
         // Stop when the goal is dequeued (expanded), not when first discovered.
-        // Check to see if current.equals(goal).
         if (current.equals(goal))
             {
-            // Outcome: handle when current.equals(goal) is true.
                 status = SearchStatus.FOUND;
                 lastExpansionLines = new String[]
                 {
@@ -137,7 +123,7 @@ public class AStarSearch
                     "Current: (" + current.x + "," + current.y + ")",
                     "Status: FOUND"
                 };
-                return;
+                return new StepResult(status, true, current);
             }
         int blockedCount = 0;
         int outOfBoundsCount = 0;
@@ -147,39 +133,29 @@ public class AStarSearch
             {
                 int nx = current.x + DX[i];
                 int ny = current.y + DY[i];
-                // Check to see if !grid.inBounds(nx, ny).
                 if (!grid.inBounds(nx, ny))
                     {
-                    // Outcome: handle when !grid.inBounds(nx, ny) is true.
                         outOfBoundsCount++;
                         playSfxBlocked();
                         continue;
                     }
-                // Check to see if grid.isBlocked(nx, ny).
                 if (grid.isBlocked(nx, ny))
                     {
-                    // Outcome: handle when grid.isBlocked(nx, ny) is true.
                         blockedCount++;
                         playSfxBlocked();
                         continue;
                     }
-                // Check to see if closed[nx][ny].
                 if (closed[nx][ny])
                     {
-                    // Outcome: handle when closed[nx][ny] is true.
                         closedSkipCount++;
                         continue;
                     }
                 double tentativeG = gScore[current.x][current.y] + grid.getCost(nx, ny);
-                // Check to see if tentativeG < gScore[nx][ny].
                 if (tentativeG < gScore[nx][ny])
                     {
-                    // Outcome: handle when tentativeG < gScore[nx][ny] is true.
                         GridCell neighbor = grid.getCell(nx, ny);
-                        // Check to see if neighbor == null.
                         if (neighbor == null)
                             {
-                            // Outcome: handle when neighbor == null is true.
                                 continue;
                             }
                         cameFrom[nx][ny] = current;
@@ -198,6 +174,7 @@ public class AStarSearch
             "Updated: " + updatedCount + " Blocked: " + blockedCount + " OOB: " + outOfBoundsCount,
             "Closed skips: " + closedSkipCount
         };
+        return new StepResult(status, true, current);
     }
     // Pop the next valid node record using lazy updates.
     private NodeRecord pollNextRecord()
@@ -206,16 +183,12 @@ public class AStarSearch
             {
                 NodeRecord record = openSet.poll();
                 GridCell pos = record.pos;
-                // Check to see if closed[pos.x][pos.y].
                 if (closed[pos.x][pos.y])
                     {
-                    // Outcome: handle when closed[pos.x][pos.y] is true.
                         continue;
                     }
-                // Check to see if record.g > gScore[pos.x][pos.y].
                 if (record.g > gScore[pos.x][pos.y])
                     {
-                    // Outcome: handle when record.g > gScore[pos.x][pos.y] is true.
                         continue;
                     }
                 playSfxRecord();
@@ -226,18 +199,14 @@ public class AStarSearch
     // Ensure backing arrays match the grid size.
     private void ensureArrays(GridMap grid)
     {
-        // Check to see if grid == null.
         if (grid == null)
             {
-            // Outcome: handle when grid == null is true.
                 return;
             }
         int w = grid.getWidth();
         int h = grid.getHeight();
-        // Check to see if gScore == null || gScore.length != w || gScore[0].length != h.
         if (gScore == null || gScore.length != w || gScore[0].length != h)
             {
-            // Outcome: handle when gScore == null || gScore.length != w || gScore[0].length != h is true.
                 gScore = new double[w][h];
                 inOpen = new boolean[w][h];
                 closed = new boolean[w][h];
@@ -269,10 +238,8 @@ public class AStarSearch
     // Reconstruct the final path when the goal is found.
     public List<GridCell> getPath()
     {
-        // Check to see if status != SearchStatus.FOUND || goal == null.
         if (status != SearchStatus.FOUND || goal == null)
             {
-            // Outcome: handle when status != SearchStatus.FOUND || goal == null is true.
                 return Collections.emptyList();
             }
         List<GridCell> path = new ArrayList<>();
@@ -298,10 +265,8 @@ public class AStarSearch
     // Check if a node is in the open set.
     public boolean isInOpen(int x, int y)
     {
-        // Check to see if grid == null || inOpen == null || !grid.inBounds(x, y).
         if (grid == null || inOpen == null || !grid.inBounds(x, y))
             {
-            // Outcome: handle when grid == null || inOpen == null || !grid.inBounds(x, y) is true.
                 return false;
             }
         return inOpen[x][y];
@@ -309,10 +274,8 @@ public class AStarSearch
     // Check if a node is in the closed set.
     public boolean isClosed(int x, int y)
     {
-        // Check to see if grid == null || closed == null || !grid.inBounds(x, y).
         if (grid == null || closed == null || !grid.inBounds(x, y))
             {
-            // Outcome: handle when grid == null || closed == null || !grid.inBounds(x, y) is true.
                 return false;
             }
         return closed[x][y];
@@ -320,10 +283,8 @@ public class AStarSearch
     // Get the stored g-score for a node.
     public double getGScore(int x, int y)
     {
-        // Check to see if grid == null || gScore == null || !grid.inBounds(x, y).
         if (grid == null || gScore == null || !grid.inBounds(x, y))
             {
-            // Outcome: handle when grid == null || gScore == null || !grid.inBounds(x, y) is true.
                 return Double.POSITIVE_INFINITY;
             }
         return gScore[x][y];
@@ -331,10 +292,8 @@ public class AStarSearch
     // Get the parent of a node from the current search tree.
     public GridCell getCameFrom(int x, int y)
     {
-        // Check to see if grid == null || cameFrom == null || !grid.inBounds(x, y).
         if (grid == null || cameFrom == null || !grid.inBounds(x, y))
             {
-            // Outcome: handle when grid == null || cameFrom == null || !grid.inBounds(x, y) is true.
                 return null;
             }
         return cameFrom[x][y];
@@ -373,18 +332,14 @@ public class AStarSearch
     // Play the sfx throttled.
     private void playSfxThrottled(String filename, long cooldownMs)
     {
-        // Check to see if audio == null || filename == null || cooldownMs < 0.
         if (audio == null || filename == null || cooldownMs < 0)
             {
-            // Outcome: handle when audio == null || filename == null || cooldownMs < 0 is true.
                 return;
             }
         long now = System.currentTimeMillis();
         Long last = sfxLastPlay.get(filename);
-        // Check to see if last != null && now - last < cooldownMs.
         if (last != null && now - last < cooldownMs)
             {
-            // Outcome: handle when last != null && now - last < cooldownMs is true.
                 return;
             }
         sfxLastPlay.put(filename, now);
@@ -408,20 +363,17 @@ public class AStarSearch
         public int compareTo(NodeRecord other)
         {
             // PriorityQueue ordering: lowest f first, then lowest g.
-            // Check to see if other == null.
             if (other == null)
                 {
-                // Outcome: handle when other == null is true.
                     return -1;
                 }
             int fCompare = Double.compare(this.f, other.f);
-            // Check to see if fCompare != 0.
             if (fCompare != 0)
                 {
-                // Outcome: handle when fCompare != 0 is true.
                     return fCompare;
                 }
             return Double.compare(this.g, other.g);
         }
     }
 }
+

@@ -20,10 +20,8 @@ public class PathfindingSearchState
     // Mark the search as complete to freeze the elapsed time.
     public void markComplete()
     {
-        // Check to see if searchEndNs == null.
         if (searchEndNs == null)
             {
-            // Outcome: handle when searchEndNs == null is true.
                 searchEndNs = System.nanoTime();
             }
     }
@@ -31,10 +29,8 @@ public class PathfindingSearchState
     // Return elapsed time in milliseconds since the search began.
     public double getElapsedMs()
     {
-        // Check to see if searchStartNs == 0L.
         if (searchStartNs == 0L)
             {
-            // Outcome: handle when searchStartNs == 0L is true.
                 return 0.0;
             }
         long end = searchEndNs != null ? searchEndNs : System.nanoTime();
@@ -50,12 +46,11 @@ public class PathfindingSearchState
     // Update the last observed status.
     public void setLastStatus(SearchStatus status)
     {
-        // Check to see if status == null.
         if (status == null)
             {
-            // Outcome: handle when status == null is true.
                 return;
             }
         lastStatus = status;
     }
 }
+

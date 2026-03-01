@@ -21,10 +21,8 @@ public class CellVisualRegistry
     // Register a visual for a specific CellType instance.
     public void register(CellType type, CellVisual visual)
     {
-// Check to see if the type or visual is missing.
         if (type == null || visual == null)
             {
-            // Outcome: handle when type == null || visual == null is true.
 
                 return;
 
@@ -35,10 +33,8 @@ public class CellVisualRegistry
     // Register a visual for all instances of a CellType class.
     public void register(Class<? extends CellType> type, CellVisual visual)
     {
-// Check to see if the type or visual is missing.
         if (type == null || visual == null)
             {
-            // Outcome: handle when type == null || visual == null is true.
                 return;
             }
         classVisuals.put(type, visual);
@@ -72,27 +68,21 @@ public class CellVisualRegistry
     // Output: the matching CellVisual or the default visual.
     public CellVisual get(CellType type)
     {
-// Check to see if the cell type is missing.
         if (type == null)
             {
-            // Outcome: handle when type == null is true.
                 return defaultVisual;
             }
 
         CellVisual visual = visuals.get(type);
 
-// Check to see if a direct type match exists.
         if (visual != null)
             {
-            // Outcome: handle when visual != null is true.
                 return visual;
             }
         visual = classVisuals.get(type.getClass());
 
-// Check to see if a class-based match exists.
         if (visual != null)
             {
-            // Outcome: handle when visual != null is true.
                 return visual;
             }
 
@@ -108,8 +98,8 @@ public class CellVisualRegistry
     // Set the default visual from a color.
     public void setDefaultColor(Color color)
     {
-// Check to see if the color is missing.
         this.defaultVisual = color == null ? null : CellVisual.ofColor(color);
     }
 }
+
 

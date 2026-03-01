@@ -32,7 +32,7 @@ public class Wander implements SteeringBehaviour {
     @Override
     public SteeringOutput getSteering(Agent agent) {
         // Update the wander orientation by a small random amount
-        // randomBinomial returns a value between -1 and 1
+        // The random binomial term returns a value between -1 and 1.
         wanderOrientation += (Math.random() - Math.random()) * wanderRate;
 
         // Calculate the combined target orientation
@@ -40,9 +40,9 @@ public class Wander implements SteeringBehaviour {
 
         //  Calculate the center of the wander circle
         // Offset the circle forward from the Agent's current position/facing
-        Vector2 npcFacing = asVector(agent.getKinematic().state.rotation);
+        Vector2 agentFacing = asVector(agent.getKinematic().state.rotation);
         Vector2 circleCenter = agent.getKinematic().state.position.add(
-            npcFacing.mul(wanderOffset)
+            agentFacing.mul(wanderOffset)
         );
 
         // Calculate the target location on the edge of the circle

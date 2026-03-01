@@ -4,7 +4,7 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
 // WorldRenderer draws the arena visuals (background + perimeter) and exposes a
-// single draw entry point for the WorldPanel render loop.
+// single draw entry point for the WorldLoopPanel render loop.
 public class WorldRenderer
 {
     private final Style style;
@@ -25,7 +25,6 @@ public class WorldRenderer
     // Draw the background (image or fill) and the arena border each frame.
     public void drawArena(Graphics2D graphics, BufferedImage backgroundImage)
     {
-        // Check to see if a background image is available.
         if (backgroundImage != null)
             {
             //  Draw the retrieved image inside the bounds of the world rectangle. 
@@ -46,4 +45,5 @@ public class WorldRenderer
         graphics.drawRect(inset, inset, GameConfig.WORLD_WIDTH - inset * 2, GameConfig.WORLD_HEIGHT - inset * 2);
     }
 }
+
 

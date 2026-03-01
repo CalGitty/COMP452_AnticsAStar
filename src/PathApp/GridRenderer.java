@@ -53,7 +53,6 @@ public class GridRenderer
         this.cellWidth = Math.max(1, cellWidth);
         this.cellHeight = Math.max(1, cellHeight);
 
-        // Check to see if a style was provided.
         Style activeStyle = style != null ? style : new Style();
         this.style = activeStyle;
         // Compute a minimum readable score size.
@@ -86,64 +85,44 @@ public class GridRenderer
     // Draw the grid, terrain, overlays, and markers.
     public void draw(Graphics2D graphics, GridMap grid, AStarSearch search, GridPos start, GridPos goal)
     {
-        // Check to see if the grid is missing.
         if (grid == null)
             {
-            // Outcome: handle when grid == null is true.
                 return;
             }
 
-        // Check to see if terrain tiles should be drawn.
         if (showTerrain)
             {
-            // Outcome: handle when showTerrain is true.
                 drawTerrain(graphics, grid);
             }
-        // Check to see if grid lines should be drawn.
         if (showGridLines)
             {
-            // Outcome: handle when showGridLines is true.
                 drawGridLines(graphics, grid);
             }
-        // Check to see if a search is available for overlay rendering.
         if (search != null)
             {
-            // Outcome: handle when search != null is true.
-                // Check to see if open/closed overlays are enabled.
                 if (showOpenClosed)
                     {
-                    // Outcome: handle when showOpenClosed is true.
                         drawOpenClosed(graphics, grid, search);
                     }
-                // Check to see if parent pointers are enabled.
                 if (showParentPointers)
                     {
-                    // Outcome: handle when showParentPointers is true.
                         drawParentPointers(graphics, grid, search);
                     }
-                // Check to see if scores are enabled.
                 if (showScores)
                     {
-                    // Outcome: handle when showScores is true.
                         drawScores(graphics, grid, search);
                     }
-// Check to see if the final path is enabled.
                 if (showPath)
                     {
-                    // Outcome: handle when showPath is true.
                         drawPath(graphics, search);
                     }
-// Check to see if the current node is enabled.
                 if (showCurrent)
                     {
-                    // Outcome: handle when showCurrent is true.
                         drawCurrent(graphics, search);
                     }
             }
-// Check to see if start/goal markers are enabled.
         if (showStartGoal)
             {
-            // Outcome: handle when showStartGoal is true.
                 drawStartGoal(graphics, start, goal);
             }
     }
@@ -179,16 +158,13 @@ public class GridRenderer
                         CellType terrain = grid.getTerrain(x, y);
                         CellVisual visual = visualRegistry.get(terrain);
                         BufferedImage sprite = visual != null ? visual.getSprite() : null;
-                        // Check to see if a sprite is available for the terrain.
                         if (sprite != null)
                             {
-                            // Outcome: handle when sprite != null is true.
                                 graphics.drawImage(sprite, x * cellWidth, y * cellHeight, cellWidth, cellHeight, null);
                             }
                         // Check for the backup condition.
                         else
                             {
-                            // Outcome: handle when previous conditions are false.
                                 // Compute the color from the visual or terrain default.
                                 Color color = visual != null && visual.getColor() != null
                                     ? visual.getColor()
@@ -225,17 +201,13 @@ public class GridRenderer
             {
                 for (int y = 0; y < grid.getHeight(); y++)
                     {
-                    // Check to see if the cell is in the closed set.
                         if (search.isClosed(x, y))
                             {
-                            // Outcome: handle when search.isClosed(x, y) is true.
                                 graphics.setColor(style.gridClosedSetColor);
                                 graphics.fillRect(x * cellWidth, y * cellHeight, cellWidth, cellHeight);
                             }
-                       // Check to see if the cell is in the open set.
                         else if (search.isInOpen(x, y))
                             {
-                            // Outcome: handle when search.isInOpen(x, y) is true.
                                 graphics.setColor(style.gridOpenSetColor);
                                 graphics.fillRect(x * cellWidth, y * cellHeight, cellWidth, cellHeight);
                             }
@@ -247,10 +219,8 @@ public class GridRenderer
     private void drawCurrent(Graphics2D graphics, AStarSearch search)
     {
         GridCell current = search.getCurrent();
-// Check to see if the current node is missing.
         if (current == null)
             {
-            // Outcome: handle when current == null is true.
                 return;
             }
 
@@ -264,17 +234,13 @@ public class GridRenderer
     // Draw the start and goal markers.
     private void drawStartGoal(Graphics2D graphics, GridPos start, GridPos goal)
     {
-// Check to see if a start position exists.
         if (start != null)
             {
-            // Outcome: handle when start != null is true.
                 graphics.setColor(style.gridStartColor);
                 graphics.fillRect(start.x * cellWidth, start.y * cellHeight, cellWidth, cellHeight);
             }
-// Check to see if a goal position exists.
         if (goal != null)
             {
-            // Outcome: handle when goal != null is true.
                 graphics.setColor(style.gridGoalColor);
                 graphics.fillRect(goal.x * cellWidth, goal.y * cellHeight, cellWidth, cellHeight);
             }
@@ -289,17 +255,13 @@ public class GridRenderer
             {
                 for (int y = 0; y < grid.getHeight(); y++)
                     {
-// Check to see if the cell is not closed.
                         if (!search.isClosed(x, y))
                             {
-                            // Outcome: handle when !search.isClosed(x, y) is true.
                                 continue;
                             }
                         GridCell parent = search.getCameFrom(x, y);
-// Check to see if the parent cell is missing.
                         if (parent == null)
                             {
-                            // Outcome: handle when parent == null is true.
                                 continue;
                             }
                         // Compute screen-space endpoints for the pointer line.
@@ -321,17 +283,13 @@ public class GridRenderer
             {
                 for (int y = 0; y < grid.getHeight(); y++)
                     {
-// Check to see if the cell is neither closed nor open.
                         if (!search.isClosed(x, y) && !search.isInOpen(x, y))
                             {
-                            // Outcome: handle when !search.isClosed(x, y) && !search.isInOpen(x, y) is true.
                                 continue;
                             }
                         double gScore = search.getGScore(x, y);
-// Check to see if the gScore is infinite.
                         if (Double.isInfinite(gScore))
                             {
-                            // Outcome: handle when Double.isInfinite(gScore) is true.
                                 continue;
                             }
                         String text = String.format("%.0f", gScore);
@@ -343,18 +301,14 @@ public class GridRenderer
     // Draw the final path when the goal is found.
     private void drawPath(Graphics2D graphics, AStarSearch search)
     {
-// Check to see if the search is not in the FOUND state.
         if (search.getStatus() != SearchStatus.FOUND)
             {
-            // Outcome: handle when search.getStatus() != SearchStatus.FOUND is true.
                 return;
             }
 
         List<GridCell> path = search.getPath();
-// Check to see if the path is empty.
         if (path.isEmpty())
             {
-            // Outcome: handle when path.isEmpty() is true.
                 return;
             }
 
@@ -376,16 +330,12 @@ public class GridRenderer
     // Map terrain types to their render colors.
     private Color getTerrainColor(CellType terrain)
     {
-// Check to see if the terrain is missing.
         if (terrain == null)
             {
-            // Outcome: handle when terrain == null is true.
                 return style.gridOpenColor;
             }
-// Check to see if the terrain is a known TerrainType.
         if (terrain instanceof TerrainType type)
             {
-            // Outcome: handle when terrain instanceof TerrainType type is true.
                 return switch (type)
                 {
                     case OPEN -> style.gridOpenColor;
@@ -397,3 +347,4 @@ public class GridRenderer
         return style.gridOpenColor;
     }
 }
+

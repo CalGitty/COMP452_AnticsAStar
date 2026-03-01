@@ -19,16 +19,12 @@ public class GridPos
     @Override
     public boolean equals(Object obj)
     {
-// Check to see if the references are identical.
         if (this == obj)
             {
-            // Outcome: handle when this == obj is true.
                 return true;
             }
-// Check to see if the other object is null or a different type.
         if (obj == null || getClass() != obj.getClass())
             {
-            // Outcome: handle when obj == null || getClass() != obj.getClass() is true.
                 return false;
 
             }
@@ -56,4 +52,5 @@ public class GridPos
         return "(" + x + "," + y + ")";
     }
 }
+
 
