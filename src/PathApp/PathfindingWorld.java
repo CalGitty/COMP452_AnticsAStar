@@ -26,7 +26,7 @@ import Pathfinding.StepResult;
 import Pathfinding.TerrainType;
 
 // PathfindingWorld coordinates simulation state and delegates update/render/input work.
-public class PathfindingWorld implements World, KeyListener, InputHandler
+public class PathfindingWorld implements World, KeyListener, InputHandler, WorldView
 {
     private final AStarSearch search;
     private final PathfindingSearchState searchState;
@@ -464,7 +464,8 @@ public class PathfindingWorld implements World, KeyListener, InputHandler
     }
 
     // Package-private hook used by RenderPipeline.
-    void drawAgentOverlay(Graphics2D g2)
+    @Override
+    public void drawAgentOverlay(Graphics2D g2)
     {
         if (g2 == null)
         {
@@ -527,62 +528,74 @@ public class PathfindingWorld implements World, KeyListener, InputHandler
     }
 
     // Package-private accessors for pipeline collaborators.
-    AStarSearch getSearch()
+    @Override
+    public AStarSearch getSearch()
     {
         return search;
     }
 
-    SearchStatus getSearchStatus()
+    @Override
+    public SearchStatus getSearchStatus()
     {
         return search.getStatus();
     }
 
-    GridMap getGrid()
+    @Override
+    public GridMap getGrid()
     {
         return gridController.getGrid();
     }
 
-    GridPos getStart()
+    @Override
+    public GridPos getStart()
     {
         return gridController.getStart();
     }
 
-    GridPos getGoal()
+    @Override
+    public GridPos getGoal()
     {
         return gridController.getGoal();
     }
 
-    GridRenderer getGridRenderer()
+    @Override
+    public GridRenderer getGridRenderer()
     {
         return gridRenderer;
     }
 
-    HudRenderer getHudRenderer()
+    @Override
+    public HudRenderer getHudRenderer()
     {
         return hudRenderer;
     }
 
-    Style getStyle()
+    @Override
+    public Style getStyle()
     {
         return style;
     }
 
-    int getCellSize()
+    @Override
+    public int getCellSize()
     {
         return GameConfig.PATHFINDING_CELL_SIZE;
     }
 
-    boolean isBatchAwaitingAdvance()
+    @Override
+    public boolean isBatchAwaitingAdvance()
     {
         return batchAwaitingAdvance;
     }
 
-    double getElapsedMs()
+    @Override
+    public double getElapsedMs()
     {
         return searchState.getElapsedMs();
     }
 
-    double getSummaryCost()
+    @Override
+    public double getSummaryCost()
     {
         GridPos goal = gridController.getGoal();
         if (goal == null)

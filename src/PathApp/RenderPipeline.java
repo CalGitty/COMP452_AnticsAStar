@@ -11,7 +11,8 @@ import Pathfinding.SearchStatus;
 // RenderPipeline draws grid layers, overlays, and completion HUD in order.
 public class RenderPipeline
 {
-    public void render(PathfindingWorld world, Graphics2D graphics)
+    // Draw a full frame in the correct render order using a read-only world view.
+    public void render(WorldView world, Graphics2D graphics)
     {
         if (world == null || graphics == null)
         {
