@@ -8,17 +8,17 @@ It provides a start screen, a multi-step configuration flow, and a step-driven A
 - `src/Runtime/Main.java`
   - Creates the `AudioManager` and starts looping `main.wav`.
   - Builds a `WorldAdmin` that owns the start screen and configuration flow.
-  - Wraps the world in `WorldPanel` and launches the Swing window.
+  - Wraps the world in `WorldLoopPanel` (Swing surface + timer) and launches the Swing window.
+
+- `src/Runtime/WorldLoopPanel.java`
+  - Extends `JPanel` so Swing can supply a `Graphics2D` in `paintComponent`.
+  - Owns the Swing `Timer` update loop and triggers repaint on the EDT.
+  - Registers keyboard input and keeps focus.
 
 ## Orchestration Layer (Reusable Framework)
 
-- `src/Orchestration/WorldPanel.java`
-  - Owns the update/render loop.
-  - Syncs preferred size and timer delay.
-  - Registers keyboard input and keeps focus.
-
 - `src/Orchestration/WorldAdmin.java`
-  - Drives the flow: Start screen -> Config screen -> Running world.
+  - Drives the flow: Start screen -> Config context -> Running world.
   - Uses `OverlayRenderer` and `Style` for UI overlays.
   - Routes keyboard input and handles reset transitions.
 
@@ -28,14 +28,10 @@ It provides a start screen, a multi-step configuration flow, and a step-driven A
 - `src/Orchestration/WorldRenderer.java`
   - Draws the arena background and perimeter.
 
-## PathApp (Configuration + Runtime)
+## PathApp (Runtime + Grid)
 
-- `src/PathApp/PathfindingConfigScreen.java`
-  - Multi-step configuration UI:
-    1) Start/goal
-    2) Terrain edits
-    3) Final confirm (batch settings)
-  - Produces a `Map<String, Object>` used to create the world.
+- `src/PathApp/PathfindingConfigKeys.java`
+  - Config map keys used to build the pathfinding world.
 
 - `src/PathApp/PathfindingWorld.java`
   - Consumes the config map and runs the A* simulation.
@@ -46,7 +42,7 @@ It provides a start screen, a multi-step configuration flow, and a step-driven A
   - Draws terrain, grid lines, overlays, and the final path.
 
 - `src/PathApp/HudRenderer.java`
-  - Draws the HUD, legend, and completion summary.
+  - Legacy HUD renderer (unused; retained for reference).
 
 - `src/PathApp/PathfindingGridController.java`
   - Centralizes grid edits, start/goal edits, and cursor movement.
@@ -104,20 +100,20 @@ It provides a start screen, a multi-step configuration flow, and a step-driven A
 [Main]
   -> WorldAdmin(Start)
      -> SPACE
-       -> PathfindingConfigScreen(Start/Goal)
+       -> WorldAdmin(Config: Start/Goal)
           -> SPACE confirm start X
           -> SPACE confirm start Y
           -> SPACE confirm goal X
           -> SPACE confirm goal Y
           -> SPACE confirm start/goal
-       -> PathfindingConfigScreen(Terrain)
+       -> WorldAdmin(Config: Terrain)
           -> SPACE confirm cell X
           -> SPACE confirm cell Y
           -> SPACE confirm terrain type
           -> SPACE confirm cell
           -> (repeat as needed)
           -> SPACE with empty Cell X -> final confirm
-       -> PathfindingConfigScreen(Batch)
+       -> WorldAdmin(Config: Batch prompt)
           -> Enter batch count
           -> SPACE to run
        -> WorldAdmin(Running)
